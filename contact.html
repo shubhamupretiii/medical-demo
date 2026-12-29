@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Contact &amp; Store Hours — Medwell Pharmacy</title>
+  <meta name="description" content="Visit Medwell Pharmacy in Indiranagar, Bengaluru, check daily store hours, subscribe to refill reminders, or send a quick message." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <div id="siteTop"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Contact</span>
+        </nav>
+        <h1 class="page-hero-title">We&rsquo;re open seven days a week</h1>
+        <p class="page-hero-sub">Walk in for prescription pickup, free BP checks, or quiet advice — or send a message and our counter team will reply promptly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="kicker">Flagship Counter</p>
+          <h2 class="section-title">Visit or reach out</h2>
+          <dl class="store-details">
+            <div>
+              <dt>Address</dt>
+              <dd>42 Parkview Avenue, 12th Main, Indiranagar, Bengaluru 560038</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>Monday &ndash; Sunday: 8:00 AM &ndash; 11:00 PM<br />Emergency Refill Desk: Open till Midnight</dd>
+            </div>
+            <div>
+              <dt>Phone &amp; Email</dt>
+              <dd><a href="tel:+918041234567">+91 80 4123 4567</a> &middot; <a href="mailto:care@medwellpharmacy.in">care@medwellpharmacy.in</a></dd>
+            </div>
+          </dl>
+
+          <div class="newsletter-box">
+            <p class="newsletter-title">Monthly wellness &amp; refill reminders</p>
+            <p class="newsletter-sub">One calm email a month with seasonal care notes and member savings. No spam.</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required aria-label="Email address" />
+              <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+            </form>
+            <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <form class="contact-card reveal" id="contactForm">
+          <h3>Send a message to the store</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Your Name</label>
+              <input id="contactName" type="text" placeholder="e.g. Rohan Sharma" required />
+            </div>
+            <div class="field">
+              <label for="contactPhone">Phone Number</label>
+              <input id="contactPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="contactTopic">How can we help?</label>
+            <select id="contactTopic">
+              <option value="Stock Availability">Check medicine stock</option>
+              <option value="Prescription Help">Prescription query</option>
+              <option value="Order Delivery">Order / delivery question</option>
+              <option value="Device Warranty">Device support &amp; warranty</option>
+              <option value="Other">General feedback</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="4" placeholder="Tell us the product name, strength, or question..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-feedback" id="contactFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="kicker">Good to Know</p>
+          <h2 class="section-title">Common questions</h2>
+          <p class="section-sub">Still unsure about a refill, return policy, or delivery slot? Call our counter anytime between 8 AM and 11 PM.</p>
+          <a href="services.html#book-callback" class="btn btn-outline btn-sm">Speak with our team</a>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need a prescription to order medicines online?</summary>
+            <p>OTC essentials, vitamins, skincare, baby care, first-aid supplies, and devices can be added directly. Schedule H / H1 prescription medicines require a valid doctor&rsquo;s prescription uploaded via <a href="rx.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Upload Rx</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How fast is delivery and how are cold-chain items packed?</summary>
+            <p>Orders placed before 9:00 PM within city limits qualify for 2-hour express delivery (free above ₹499). Heat-sensitive items travel in insulated sleeves with gel ice packs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your return policy on unopened items?</summary>
+            <p>Unopened, room-temperature OTC products and devices in original packaging can be returned or exchanged within 7 days of delivery with your invoice.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are there discounts on monthly refills?</summary>
+            <p>Use coupon code <strong>CARE10</strong> at checkout for 10% off eligible orders, or <strong>FIRST50</strong> for ₹50 off orders of ₹399 or more.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

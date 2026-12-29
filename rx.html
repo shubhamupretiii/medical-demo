@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Upload Prescription — Medwell Pharmacy</title>
+  <meta name="description" content="Securely upload a photo or PDF of your valid doctor's prescription for licensed pharmacist verification and 2-hour city delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="rx">
+  <div id="siteTop"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Upload Prescription</span>
+        </nav>
+        <h1 class="page-hero-title">Prescription Upload Desk</h1>
+        <p class="page-hero-sub">Skip the queue. Attach a photo or PDF of your doctor&rsquo;s prescription — our licensed pharmacist calls within 15 minutes to confirm items and total before billing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container rx-page-grid">
+        <div class="rx-inline-card">
+          <p class="kicker">Secure Rx Verification</p>
+          <h2 class="section-title" style="font-size:28px;margin-bottom:6px;">Submit your prescription</h2>
+          <p class="modal-sub">JPG, PNG, WEBP, or PDF accepted (max 10 MB). Stored strictly for demo history inside your browser.</p>
+
+          <form id="rxInlineForm">
+            <label class="upload-zone" id="rxInlineDropZone" for="rxInlineFileInput">
+              <input type="file" id="rxInlineFileInput" accept="image/png,image/jpeg,image/webp,application/pdf" hidden />
+              <div id="rxInlinePlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+                <strong>Click to upload or drag file here</strong>
+                <span>JPG, PNG, WEBP, or PDF &middot; Max 10 MB</span>
+              </div>
+              <div id="rxInlinePreview" class="rx-preview" hidden></div>
+            </label>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="rxInName">Patient Name</label>
+                <input id="rxInName" data-rx-name type="text" placeholder="Full name on prescription" required />
+              </div>
+              <div class="field">
+                <label for="rxInPhone">Mobile Number</label>
+                <input id="rxInPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="rxInSlot">Preferred Delivery Window</label>
+                <select id="rxInSlot" data-rx-slot>
+                  <option>Express (Within 2 Hours)</option>
+                  <option>Evening (6:00 PM &ndash; 9:00 PM)</option>
+                  <option>Tomorrow Morning (8:00 AM &ndash; 11:00 AM)</option>
+                  <option>In-Store Counter Pickup</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rxInAddress">Area / PIN Code</label>
+                <input id="rxInAddress" type="text" placeholder="e.g. Indiranagar, 560038" required />
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input type="checkbox" id="rxInGeneric" />
+              <span>Please suggest identical lower-cost generic options during the confirmation call</span>
+            </label>
+
+            <div class="field">
+              <label for="rxInNotes">Notes for pharmacist (optional)</label>
+              <textarea id="rxInNotes" rows="3" placeholder="e.g. Pack 30 days only, include blood glucose strips, call after 5 PM..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Submit Prescription for Review</button>
+          </form>
+
+          <div id="rxInlineSuccess" class="success-state" hidden></div>
+        </div>
+
+        <aside class="rx-side-stack">
+          <div class="info-panel">
+            <h3>How verification works</h3>
+            <ol class="rx-side-steps">
+              <li>
+                <span class="step-badge">01</span>
+                <div><strong>Clear photo or PDF</strong><span>Make sure doctor name, date, and medicine strengths are visible.</span></div>
+              </li>
+              <li>
+                <span class="step-badge">02</span>
+                <div><strong>Licensed pharmacist review</strong><span>We call in ~15 minutes to confirm brands, pricing, or generic swaps.</span></div>
+              </li>
+              <li>
+                <span class="step-badge">03</span>
+                <div><strong>Cold-chain sealed delivery</strong><span>Dispatched in tamper-evident sleeves within 2 hours inside city limits.</span></div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="info-panel">
+            <h3>Recent prescription requests</h3>
+            <div id="rxHistoryList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="info-panel" style="background:var(--surface-sage);">
+            <h3>Need quick advice first?</h3>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 14px;">Unsure about dosage spacing or whether a refill is covered? Speak directly with our team.</p>
+            <a href="services.html#book-callback" class="btn btn-primary btn-sm">Request Callback</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shop Essentials — Medwell Pharmacy</title>
+  <meta name="description" content="Browse OTC medicines, vitamins, clinical skincare, baby care, first-aid supplies, and home diagnostic devices with 2-hour delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="shop">
+  <div id="siteTop"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Shop Essentials</span>
+        </nav>
+        <h1 class="page-hero-title">Online Medical Store</h1>
+        <p class="page-hero-sub">Authentic OTC medicines, vitamins, first-aid kits, dermatologist-approved skincare, and calibrated medical devices — packed fresh from our counter.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head shop-head">
+          <div>
+            <p class="kicker">Filter Catalog</p>
+            <h2 class="section-title">Everyday healthcare aisles</h2>
+            <p class="section-sub hidden" id="activeSearchNotice"></p>
+          </div>
+          <div class="shop-controls">
+            <label class="sort-wrap" for="sortSelect">
+              <span>Sort:</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryFilterPills" role="tablist" aria-label="Filter by category"></div>
+          <div class="filter-meta">
+            <span id="productResultCount" class="result-count">15 items</span>
+            <button type="button" class="filter-reset hidden" id="resetFiltersBtn">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-catalog hidden" id="emptyCatalog">
+          <p class="empty-title">No matching products found</p>
+          <p class="empty-sub">Try clearing your search or selecting another category — or upload your prescription and our pharmacist will arrange it.</p>
+          <div class="empty-actions">
+            <button class="btn btn-outline" id="emptyResetBtn">Show All Products</button>
+            <a class="btn btn-primary" href="rx.html">Upload Prescription</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="page-cta-band">
+          <div>
+            <h3>Need a prescribed medication not listed here?</h3>
+            <p>Upload a clear photo or PDF of your doctor&rsquo;s prescription and our registered pharmacist will confirm stock, price, and delivery window.</p>
+          </div>
+          <a href="rx.html" class="btn btn-outline btn-lg">Upload Prescription &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

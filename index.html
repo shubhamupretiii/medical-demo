@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Medwell Pharmacy — Modern Medical Shop &amp; Online Care</title>
+  <meta name="description" content="Licensed neighborhood medical shop and online pharmacy. Authentic medicines, wellness supplements, certified medical devices, and 2-hour doorstep delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div id="siteTop"></div>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content hero-stagger">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Licensed Neighborhood Pharmacy &middot; Est. 2014
+          </div>
+          <h1 class="hero-title">
+            Everyday medicine,<br />
+            delivered with <em>genuine care.</em>
+          </h1>
+          <p class="hero-lead">
+            Authentic prescription refills, daily wellness essentials, dermatologist-approved skincare, and calibrated medical devices — verified by registered pharmacists and delivered in 2 hours.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Essentials</a>
+            <a href="rx.html" class="btn btn-outline btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M12 18v-6M9 15h6" /></svg>
+              Upload Prescription
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              <span>100% Batch-Verified</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              <span>2-Hour City Dispatch</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9L12 3Z" /></svg>
+              <span>4.9/5 &middot; 2,400+ Families</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media hero-media-enter">
+          <div class="hero-image-frame">
+            <img src="assets/hero-pharmacy.jpg" alt="Sunlit modern interior of Medwell Pharmacy shelves, travertine counter, and apothecary bottles" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Browse by Health Need</p>
+            <h2 class="section-title">Thoughtfully organized aisles</h2>
+          </div>
+          <a class="text-link" href="shop.html">View all 15 items &rarr;</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Products Preview -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head section-head-action">
+          <div>
+            <p class="kicker">Bestsellers</p>
+            <h2 class="section-title">Everyday essentials</h2>
+            <p class="section-sub">Our most-ordered OTC medicines, wellness supplements, and home devices.</p>
+          </div>
+          <a class="btn btn-outline btn-sm store-cta-btn" href="shop.html">
+            <span>Explore Full Store</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+          </a>
+        </div>
+        <div class="product-grid" id="featuredProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- Prescription Upload Banner -->
+    <section class="rx-banner">
+      <svg class="rx-pulse-bg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+        <path class="rx-pulse-line" d="M0 95 H260 L292 48 L328 142 L362 66 L390 95 H720 L752 38 L788 150 L820 62 L848 95 H1200" fill="none" stroke="rgba(155, 224, 197, 0.2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="container rx-grid">
+        <div class="rx-copy reveal">
+          <p class="kicker kicker-light">Prescription Fulfillment</p>
+          <h2 class="rx-title">Have a doctor&rsquo;s prescription? We&rsquo;ll pack it carefully.</h2>
+          <p class="rx-sub">Upload a photo or PDF — a licensed pharmacist reviews dosage, suggests identical lower-cost generics if asked, and confirms with you before dispatch.</p>
+          <ol class="rx-steps">
+            <li><span class="step-num">01</span><div><strong>Upload photo or PDF</strong><span>JPG, PNG, or PDF accepted</span></div></li>
+            <li><span class="step-num">02</span><div><strong>Pharmacist review</strong><span>Callback in 15 minutes</span></div></li>
+            <li><span class="step-num">03</span><div><strong>Doorstep delivery</strong><span>Sealed pack in ~2 hours</span></div></li>
+          </ol>
+        </div>
+        <div class="rx-drop-panel reveal">
+          <a href="rx.html" class="rx-dropzone-cta">
+            <span class="rx-drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+            </span>
+            <span class="rx-drop-heading">Upload your prescription</span>
+            <span class="rx-drop-hint">Go to dedicated Rx Upload Desk &middot; Max 10 MB</span>
+            <span class="btn btn-primary btn-sm rx-drop-btn">Open Rx Desk</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care Services Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Clinical Care</p>
+            <h2 class="section-title">Support beyond the counter</h2>
+          </div>
+          <a class="text-link" href="services.html">All services &rarr;</a>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M12 8v5M9.5 10.5h5" /></svg>
+            </div>
+            <h3>Talk to a Pharmacist</h3>
+            <p>Complimentary 10-minute guidance on dosage timing, interactions, or family travel kits.</p>
+            <a class="text-link" href="services.html#book-callback">Book callback &rarr;</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" /></svg>
+            </div>
+            <h3>Monthly Refill Plan</h3>
+            <p>Timely reminders 3 days ahead for chronic care prescriptions with 10% refill savings.</p>
+            <a class="text-link" href="services.html">Learn more &rarr;</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+            </div>
+            <h3>Home Diagnostics</h3>
+            <p>BP monitors, oximeters, and thermometers pre-tested before leaving our counter.</p>
+            <a class="text-link" href="shop.html?category=Medical%20Devices">Shop devices &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health Notes Preview -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Pharmacist&rsquo;s Desk</p>
+            <h2 class="section-title">Practical health notes</h2>
+          </div>
+          <a class="text-link" href="journal.html">All notes &rarr;</a>
+        </div>
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
