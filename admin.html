@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Staff Console — Medwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-login-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(700px 420px at 85% 15%, rgba(226, 212, 188, 0.9), transparent 65%),
+        radial-gradient(500px 360px at 10% 85%, rgba(23, 77, 67, 0.08), transparent 65%),
+        var(--bg);
+    }
+    .admin-login-card {
+      width: min(410px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .admin-login-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .admin-login-card h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .admin-login-sub {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap input {
+      padding-right: 64px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 6px;
+    }
+    .login-error {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    /* Admin shell */
+    .admin-shell {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      background: var(--bg);
+      overflow-x: clip;
+    }
+    .admin-sidebar {
+      background: var(--primary-dark);
+      color: rgba(251, 246, 236, 0.88);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .admin-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .admin-nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: rgba(251, 246, 236, 0.78);
+      padding: 11px 14px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .admin-nav-btn:hover {
+      background: rgba(251, 246, 236, 0.09);
+      color: #fbf6ec;
+    }
+    .admin-nav-btn.active {
+      background: var(--primary);
+      color: #fbf6ec;
+    }
+    .admin-pill-count {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 246, 236, 0.16);
+      color: #fbf6ec;
+    }
+    .admin-side-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(251, 246, 236, 0.12);
+    }
+    .admin-main {
+      padding: 24px 28px 40px;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+    }
+    .admin-tab,
+    .admin-card,
+    .admin-kpi,
+    .admin-grid-2 > *,
+    .admin-form-grid > *,
+    .admin-prod-cell > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .admin-prod-cell strong,
+    .admin-table td {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .admin-topbar h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .admin-topbar-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .admin-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+    .admin-kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+    }
+    .admin-kpi-val {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .admin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .admin-card-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+    .admin-table th,
+    .admin-table td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .admin-table th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-subtle);
+    }
+    .admin-table select,
+    .admin-inline-input {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 12.5px;
+    }
+    .admin-prod-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-prod-cell img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-tint);
+      flex-shrink: 0;
+    }
+    .admin-btn-danger {
+      border: 1px solid rgba(173, 55, 45, 0.28);
+      background: #f9ebe6;
+      color: var(--danger);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .admin-btn-danger:hover {
+      background: var(--danger);
+      color: #fbf6ec;
+    }
+    .admin-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .admin-search {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      min-width: 220px;
+    }
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .admin-badge-note {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-sage);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    @media (max-width: 960px) {
+      .admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .admin-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        width: 100%;
+        height: auto;
+        padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px 10px;
+        box-shadow: 0 6px 20px rgba(29, 36, 31, 0.16);
+      }
+      .admin-sidebar .brand {
+        min-width: 0;
+      }
+      .admin-sidebar .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .admin-sidebar .brand-name {
+        font-size: 17px;
+      }
+      .admin-sidebar .brand-sub {
+        font-size: 8.5px;
+      }
+      .admin-side-foot {
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        border-top: 0;
+        padding-top: 0;
+        gap: 6px;
+      }
+      .admin-side-foot .btn {
+        flex: 0 0 auto;
+        min-width: 0;
+        padding: 6px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .admin-nav {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        overflow: visible;
+        gap: 6px;
+      }
+      .admin-nav-btn {
+        flex: 1 1 auto;
+        width: auto;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 7px 10px;
+        font-size: 12px;
+        gap: 5px;
+        border-radius: 11px;
+        background: rgba(251, 246, 236, 0.08);
+      }
+      .admin-pill-count {
+        font-size: 10px;
+        padding: 1px 6px;
+      }
+      .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .admin-grid-2,
+      .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .admin-main {
+        padding: 16px 12px max(28px, env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .admin-login-card {
+        padding: 24px 18px;
+      }
+      .admin-topbar {
+        margin-bottom: 14px;
+        gap: 8px;
+      }
+      .admin-topbar h2 {
+        font-size: 22px;
+      }
+      .admin-badge-note {
+        font-size: 10.5px;
+        padding: 4px 10px;
+      }
+      .admin-kpi {
+        padding: 13px 14px;
+        border-radius: 16px;
+      }
+      .admin-kpi-label {
+        font-size: 10px;
+      }
+      .admin-kpi-val {
+        font-size: 22px;
+        margin-top: 3px;
+      }
+      .admin-card {
+        padding: 15px 14px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+      .admin-card-head h3 {
+        font-size: 17px;
+      }
+      .admin-toolbar {
+        width: 100%;
+      }
+      .admin-search {
+        min-width: 0;
+        width: 100%;
+        font-size: 16px;
+      }
+      .admin-table select,
+      .admin-inline-input,
+      .admin-login-card input,
+      #addProductForm input,
+      #addProductForm select {
+        font-size: 16px;
+      }
+      /* Convert wide data tables into crisp stacked mobile cards */
+      .admin-table-wrap {
+        overflow-x: visible;
+      }
+      .admin-table {
+        min-width: 0;
+        display: block;
+      }
+      .admin-table thead {
+        display: none;
+      }
+      .admin-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .admin-table tr {
+        display: block;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .admin-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%;
+        border-bottom: 1px dashed var(--border);
+        padding: 7px 0;
+        text-align: right;
+        font-size: 13px;
+      }
+      .admin-table td > div {
+        min-width: 0;
+        max-width: 68%;
+      }
+      .admin-table td:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+        padding-top: 9px;
+      }
+      .admin-table td::before {
+        content: attr(data-label);
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-subtle);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .admin-table td[data-label="Product"] {
+        justify-content: flex-start;
+        text-align: left;
+        padding-top: 0;
+      }
+      .admin-table td[data-label="Product"] > div {
+        max-width: 100%;
+        width: 100%;
+      }
+      .admin-table td[data-label="Product"]::before {
+        display: none;
+      }
+      .admin-table td select {
+        min-width: 0;
+        max-width: 64%;
+        width: auto;
+        flex: 0 1 64%;
+      }
+      .admin-inline-input {
+        width: 100px !important;
+        text-align: right;
+      }
+      .admin-btn-danger {
+        width: 100%;
+        padding: 8px 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Gate -->
+  <div class="admin-login-wrap" id="adminLoginView">
+    <form class="admin-login-card" id="adminLoginForm" autocomplete="off">
+      <div class="admin-login-head">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path d="M15.2 9.5h5.6v5.7h5.7v5.6h-5.7v5.7h-5.6v-5.7H9.5v-5.6h5.7V9.5Z" fill="#FBF6EC" />
+            <path d="M11 18h3.7l1.5-2.8 2.4 5.6 1.7-2.8H25" stroke="#174D43" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name" style="display:block;font-size:20px;">Medwell Console</span>
+          <span class="brand-sub">Demo Staff Portal</span>
+        </div>
+      </div>
+
+      <h1>Sign in</h1>
+      <p class="admin-login-sub">Manage local demo orders, prescriptions, and catalog items.</p>
+
+      <div class="field">
+        <label for="adminUser">Username</label>
+        <input id="adminUser" type="text" required placeholder="Enter username" />
+      </div>
+      <div class="field">
+        <label for="adminPass">Password</label>
+        <div class="pw-wrap">
+          <input id="adminPass" type="password" required placeholder="Enter password" />
+          <button type="button" class="pw-toggle" id="togglePwBtn">Show</button>
+        </div>
+      </div>
+      <p class="login-error" id="loginError" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Enter Dashboard</button>
+    </form>
+  </div>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div class="admin-shell" id="adminAppView" hidden>
+    <aside class="admin-sidebar">
+      <div class="brand brand-light">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#1F6054" />
+            <path d="M15.2 9.5h5.6v5.7h5.7v5.6h-5.7v5.7h-5.6v-5.7H9.5v-5.6h5.7V9.5Z" fill="#FBF6EC" />
+            <path d="M11 18h3.7l1.5-2.8 2.4 5.6 1.7-2.8H25" stroke="#1D241F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Medwell</span>
+          <span class="brand-sub">Admin (Local)</span>
+        </span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="admin-nav-btn active" data-tab="overview">Overview</button>
+        <button type="button" class="admin-nav-btn" data-tab="orders">
+          <span>Orders</span>
+          <span class="admin-pill-count" id="navOrderCount">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="rx">
+          <span>Prescriptions</span>
+          <span class="admin-pill-count" id="navRxCount">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="products">
+          <span>Products</span>
+          <span class="admin-pill-count" id="navProdCount">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="data">Backup &amp; Reset</button>
+      </nav>
+
+      <div class="admin-side-foot">
+        <button type="button" class="btn btn-outline btn-sm btn-full" id="exportDataBtn">Export JSON</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-full" id="adminLogoutBtn" style="color:#fbf6ec;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h2 id="tabHeading">Dashboard Overview</h2>
+          <p class="admin-topbar-sub">All changes save directly to browser localStorage.</p>
+        </div>
+        <span class="admin-badge-note">Local Demo Storage</span>
+      </div>
+
+      <!-- Overview Tab -->
+      <section class="admin-tab" id="tab-overview">
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi">
+            <span class="admin-kpi-label">Total Orders</span>
+            <span class="admin-kpi-val" id="kpiOrders">0</span>
+          </div>
+          <div class="admin-kpi">
+            <span class="admin-kpi-label">Demo Revenue</span>
+            <span class="admin-kpi-val" id="kpiRevenue">₹0</span>
+          </div>
+          <div class="admin-kpi">
+            <span class="admin-kpi-label">Prescriptions</span>
+            <span class="admin-kpi-val" id="kpiRx">0</span>
+          </div>
+          <div class="admin-kpi">
+            <span class="admin-kpi-label">Catalog Items</span>
+            <span class="admin-kpi-val" id="kpiProducts">0</span>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>Recent Orders</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="seedOrderBtn">+ Add Sample Order</button>
+            </div>
+            <div id="overviewOrders"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h3>Recent Prescriptions</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="seedRxBtn">+ Add Sample Rx</button>
+            </div>
+            <div id="overviewRx"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section class="admin-tab" id="tab-orders" hidden>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Customer Orders</h3>
+            <div class="admin-toolbar">
+              <input type="search" class="admin-search" id="orderSearchInput" placeholder="Search order ID, slot, payment..." />
+              <button type="button" class="btn btn-outline btn-sm" id="seedOrderBtn2">+ Sample Order</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order Ref</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Slot / Payment</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prescriptions Tab -->
+      <section class="admin-tab" id="tab-rx" hidden>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Uploaded Prescriptions</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="seedRxBtn2">+ Sample Rx</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Patient</th>
+                  <th>File</th>
+                  <th>Delivery Slot</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Tab -->
+      <section class="admin-tab" id="tab-products" hidden>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Add New Product</h3>
+          </div>
+          <form id="addProductForm">
+            <div class="admin-form-grid">
+              <div class="field">
+                <label for="npName">Product Name</label>
+                <input id="npName" type="text" required placeholder="e.g. Zinc + Vitamin C Chewables" />
+              </div>
+              <div class="field">
+                <label for="npCategory">Category</label>
+                <select id="npCategory"></select>
+              </div>
+              <div class="field">
+                <label for="npBrand">Brand</label>
+                <input id="npBrand" type="text" placeholder="Medwell Care" value="Medwell Care" />
+              </div>
+              <div class="field">
+                <label for="npPack">Pack Label</label>
+                <input id="npPack" type="text" required placeholder="e.g. Bottle of 60 Tabs" />
+              </div>
+              <div class="field">
+                <label for="npPrice">Selling Price (₹)</label>
+                <input id="npPrice" type="number" min="1" required placeholder="299" />
+              </div>
+              <div class="field">
+                <label for="npMrp">MRP (₹)</label>
+                <input id="npMrp" type="number" min="1" required placeholder="360" />
+              </div>
+              <div class="field">
+                <label for="npBenefit">Short Benefit</label>
+                <input id="npBenefit" type="text" required placeholder="Daily immune resilience" />
+              </div>
+              <div class="field">
+                <label for="npImage">Product Image</label>
+                <select id="npImage">
+                  <option value="assets/cat-medicines.jpg">OTC Medicines</option>
+                  <option value="assets/cat-vitamins.svg">Vitamins &amp; Supplements</option>
+                  <option value="assets/devices-spotlight.jpg">Medical Devices</option>
+                  <option value="assets/cat-firstaid.jpg">First Aid</option>
+                  <option value="assets/cat-skincare.jpg">Skin &amp; Derma</option>
+                  <option value="assets/cat-babycare.jpg">Mother &amp; Baby</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary btn-full">+ Add to Catalog</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Catalog Manager</h3>
+            <span class="admin-topbar-sub">Edits sync immediately to the live storefront via localStorage.</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Pack</th>
+                  <th>Price (₹)</th>
+                  <th>MRP (₹)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Backup & Reset Tab -->
+      <section class="admin-tab" id="tab-data" hidden>
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>Export Local Snapshot</h3></div>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 14px;">Download orders, uploaded prescriptions, and catalog overrides as a single JSON backup file.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="exportDataBtn2">Download JSON Backup</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><h3>Reset Demo Data</h3></div>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 14px;">Restore the default 15-item catalog or wipe demo orders and prescriptions from this browser.</p>
+            <div class="admin-toolbar">
+              <button type="button" class="btn btn-outline btn-sm" id="resetCatalogBtn">Restore Default Catalog</button>
+              <button type="button" class="admin-btn-danger" id="clearOrdersBtn">Clear Orders &amp; Rx</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

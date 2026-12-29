@@ -11,7 +11,20 @@
     orders: "medwell_orders_v1",
     rx: "medwell_rx_v1",
     coupon: "medwell_coupon_v1",
+    products: "medwell_products_v1",
   };
+
+  // Load local catalog overrides when modified via demo console
+  const savedCatalog = (() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.products);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed) && parsed.length ? parsed : null;
+    } catch {
+      return null;
+    }
+  })();
+  const CATALOG = savedCatalog || PRODUCTS;
 
   const urlParams = new URLSearchParams(window.location.search);
   const currentPage = document.body.dataset.page || "home";
@@ -32,7 +45,7 @@
   };
 
   // Validate query category against real categories
-  const validCategories = new Set(["All", ...PRODUCTS.map((p) => p.category)]);
+  const validCategories = new Set(["All", ...CATALOG.map((p) => p.category)]);
   if (!validCategories.has(state.activeCategory)) {
     state.activeCategory = "All";
   }
@@ -69,7 +82,7 @@
   }
 
   function getProduct(id) {
-    return PRODUCTS.find((p) => p.id === id);
+    return CATALOG.find((p) => p.id === id);
   }
 
   function getVariant(product, idx = 0) {
@@ -178,7 +191,7 @@
     const grid = document.getElementById("categoryGrid");
     if (!grid) return;
     grid.innerHTML = CATEGORIES.map((cat) => {
-      const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+      const count = CATALOG.filter((p) => p.category === cat.id).length;
       const thumb = cat.image
         ? `<img src="${escapeHTML(cat.image)}" alt="" loading="lazy" />`
         : cat.icon;
@@ -199,7 +212,7 @@
   function renderFeaturedProducts() {
     const grid = document.getElementById("featuredProductGrid");
     if (!grid) return;
-    const featured = [...PRODUCTS].sort((a, b) => a.featuredRank - b.featuredRank).slice(0, 8);
+    const featured = [...CATALOG].sort((a, b) => a.featuredRank - b.featuredRank).slice(0, 8);
     grid.innerHTML = featured.map(buildProductCardHTML).join("");
   }
 
@@ -207,7 +220,7 @@
   function renderFilterPills() {
     const wrap = document.getElementById("categoryFilterPills");
     if (!wrap) return;
-    const uniqueCats = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+    const uniqueCats = ["All", ...new Set(CATALOG.map((p) => p.category))];
     wrap.innerHTML = uniqueCats
       .map(
         (cat) => `
@@ -222,7 +235,7 @@
 
   function getFilteredProducts() {
     const q = state.searchQuery.trim().toLowerCase();
-    let list = PRODUCTS.filter((p) => {
+    let list = CATALOG.filter((p) => {
       const matchCat = state.activeCategory === "All" || p.category === state.activeCategory;
       const matchQuery =
         !q ||
@@ -756,7 +769,7 @@
       return;
     }
 
-    const matches = PRODUCTS.filter(
+    const matches = CATALOG.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
